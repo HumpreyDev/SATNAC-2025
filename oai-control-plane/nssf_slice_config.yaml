@@ -1,0 +1,55 @@
+# Reference:- TS 29.531 R16.0.0., Section- 6.1.6 Data Model 
+info:
+  version: 2.0.0
+  description: OAI-NSSF Release v2.1.0
+configuration:
+  nsiInfoList:
+    - snssai:
+        sst: 1
+        sd: 'FFFFFF'
+      nsiInformationList:
+        nrfId: http://oai-nrf:80/nnrf-disc/v1/nf-instances
+        nsiId: '100'
+        nrfNfMgtUri: http://oai-nrf:80/nnrf-nfm/v1/nf-instances
+    - snssai:
+        sst: 128
+        sd: 'FFFFFF'
+      nsiInformationList:
+        nrfId: http://oai-nrf:80/nnrf-disc/v1/nf-instances
+        nsiId: '10'
+  taInfoList:
+    - tai:
+        plmnId:
+          mcc: '001'
+          mnc: '01'
+        tac: '0x0001'
+      supportedSnssaiList:
+      - sst: 1
+        sd: 'FFFFFF'
+      - sst: 128
+        sd: 'FFFFFF'
+  amfInfoList:
+    - targetAmfSet: 208-95-128-01
+      nrfAmfSet: http://oai-nrf:80/nnrf-disc/v1/nf-instances'
+      nrfAmfSetNfMgtUri: http://oai-nrf:80/nnrf-nfm/v1/nf-instances
+      amfList:
+        - nfId: 405e8251-cc5a-45dd-a494-efb9eaf1cd58
+          supportedNssaiAvailabilityData:
+              tai:
+                plmnId:
+                  mcc: 001
+                  mnc: 01
+                tac: 0x0001
+              supportedSnssaiList:
+                - sst: '1'
+                  sd: 'FFFFFF'
+                - sst: '128'
+                  sd: "FFFFFF"
+  plmnInfoList:
+    - operatorName: OpenairInterface
+      homePlmnId:
+        mcc: 001
+        mnc: 01
+
+      
+

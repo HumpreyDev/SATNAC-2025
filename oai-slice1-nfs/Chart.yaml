@@ -1,0 +1,29 @@
+apiVersion: v2
+name: oai-slice1-nfs
+version: v2.1.0
+appVersion: master-v2.1.0
+icon: http://www.openairinterface.org/wp-content/uploads/2015/06/cropped-oai_final_logo.png
+description: OAI 5G Release 16 Core Network
+type: application
+
+keywords:
+  - 5GCN
+  - SLICING
+  - SMF
+  - UPF
+
+maintainers:
+  - name:  OPENAIRINTERFACE
+    email: contact@openairinterface.org
+
+dependencies:
+- condition: oai-smf.enabled
+  name: oai-smf
+  repository: "file://../../oai-smf"
+  version: v2.1.0
+  alias: oai-smf-slice-1
+- condition: oai-upf.enabled
+  name: oai-upf
+  repository: "file://../../oai-upf"
+  version: v2.1.0
+  alias: oai-upf-slice-1

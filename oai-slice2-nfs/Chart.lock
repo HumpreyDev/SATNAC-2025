@@ -1,0 +1,9 @@
+dependencies:
+- name: oai-smf
+  repository: file://../../oai-smf
+  version: v2.1.0
+- name: oai-upf
+  repository: file://../../oai-upf
+  version: v2.1.0
+digest: sha256:64b3774b0dee00d2e33450716fedd1c56f27dd3333c3a5cd774f426723e8c357
+generated: "2025-07-31T13:24:11.061584407+02:00"

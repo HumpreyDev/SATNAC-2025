@@ -1,0 +1,27 @@
+dependencies:
+- name: mysql
+  repository: file://../../mysql
+  version: 9.0.1
+- name: oai-nssf
+  repository: file://../../oai-nssf
+  version: v2.1.0
+- name: oai-nrf
+  repository: file://../../oai-nrf
+  version: v2.1.0
+- name: oai-udr
+  repository: file://../../oai-udr
+  version: v2.1.0
+- name: oai-udm
+  repository: file://../../oai-udm
+  version: v2.1.0
+- name: oai-ausf
+  repository: file://../../oai-ausf
+  version: v2.1.0
+- name: oai-amf
+  repository: file://../../oai-amf
+  version: v2.1.0
+- name: oai-lmf
+  repository: file://../../oai-lmf
+  version: v2.1.0
+digest: sha256:f1425e12d86f567998ad733a75ba7e67ea73c3b5e4799afe8158e38e40ff41ce
+generated: "2025-07-18T23:19:20.127074475+02:00"

@@ -1,0 +1,97 @@
+global:
+  kubernetesDistribution: Vanilla #Openshift/Vanilla Kubernetes for Upstream Kubernetes
+  coreNetworkConfigMap:  oai-slice1-nfs
+  clusterIpServiceIpAllocation: true #this will allocate ip-address to cluster Ip service
+  waitForNRF: true
+  waitForUDR: true
+  http2Param: "--http2-prior-knowledge"  # if waitForNRF is true and http2 is used for all NF then this param is needed
+  timeout: 1
+oai-upf-slice-1:
+  enabled: true
+  nfimage:  # image name either locally present or in a public/private repository
+    repository: docker.io/oaisoftwarealliance/oai-upf    ## The image will be pulled from dockerhub
+    version: v2.1.0                                    ## The branch to be used to pull from dockerhub
+    # pullPolicy: IfNotPresent or Never or Always
+    pullPolicy: IfNotPresent
+  includeTcpDumpContainer: false #only for taking pcaps inside network function pod
+  ## Only if you want to store all pcaps in persistent volume
+  persistent:
+    sharedvolume: false
+  start:
+    upf: true #If false the network function container will run in sleep mode for manually testing
+    tcpdump: false
+  imagePullSecrets:
+    - name: "regcred"
+  # create an extra interface for N3 incase the gNB is outside the cluster network or there is a need to have dedicated interface for N3
+  ## Change these ip-addresses according to your environment
+  ## N4, N6 are optional only if you want that UPF uses different subnets for different 3gpp interfaces. 
+  multus:
+    ## If you don't want to add a default route in your pod then replace this field with ""
+    defaultGateway: ""
+    n3Interface:
+      create: true
+      ipAdd: "137.158.221.109"
+      netmask: "27"
+      name: "n3"
+      ## If you do not have a gateway leave the field empty
+      gateway: "137.158.221.97"
+      ## If you don't want to add a default route in your pod then replace this field with ""
+      routes:
+      hostInterface: "enp2s0"
+    ## For n4 it is better to re-use eth0 interface inside the pod (primary CNI of Kubernetes)
+    n4Interface:
+      create: false
+      ipAdd: "192.168.24.2"
+      netmask: "24"
+      name: "n4"
+      ## If you do not have a gateway leave the field empty
+      gateway: ""
+      ## If you do not want to add any routes in your pod then leave this field empty
+      routes: ""
+      hostInterface: "bond0"
+    n6Interface:
+      create: true
+      ipAdd: "137.158.221.111"
+      name: "n6"
+      netmask: "27"
+      ## If you do not have a gateway leave the field empty
+      gateway: "137.158.221.97"
+      ## If you do not want to add any routes in your pod then leave this field empty
+      routes: ""
+      hostInterface: "enp2s0"
+  #NOTE: If the interface you selected for n6If is wrong then traffic will not be routed towards internet
+  nodeSelector: {}
+
+oai-smf-slice-1:
+  enabled: true
+  nfimage:  # image name either locally present or in a public/private repository
+    repository: docker.io/oaisoftwarealliance/oai-smf           ## The image will be pulled from dockerhub
+    version: v2.1.0                         ## The branch to be used to pull from dockerhub
+    # pullPolicy: IfNotPresent or Never or Always
+    pullPolicy: IfNotPresent
+  includeTcpDumpContainer: false #only for taking pcaps inside network function pod
+  ## Only if you want to store all pcaps in persistent volume
+  persistent:
+    sharedvolume: false
+  start:
+    smf: true #If false the network function container will run in sleep mode for manually testing
+    tcpdump: false
+  multus:
+    ## If you don't want to add a default route in your pod then replace this field with ""
+    defaultGateway: ""
+    n4Interface:
+      create: false
+      ipAdd: "192.168.24.3"
+      netmask: "24"
+      name: "n4"
+      ## If you do not have a gateway leave the field empty
+      gateway: ""
+      ## If you do not want to add any routes in your pod then leave this field empty
+      #routes: [{'dst': '10.8.0.0/24','gw': '172.21.7.254'}, {'dst': '10.9.0.0/24','gw': '172.21.7.254'}]
+      hostInterface: "bond0"
+  nodeSelector: {}
+  imagePullSecrets:
+    - name: "regcred"
+  nodeSelector: {}
+
+
